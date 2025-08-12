@@ -1,0 +1,258 @@
+:root {
+  --primary: #6441a5;
+  --primary-dark: #4b317a;
+  --primary-light: #e6dafb;
+  --primary-ultra-light: #f6f0ff;
+  --bg-light: #f8f9fa;
+  --white: #fff;
+  --font-family: "Courier New", monospace;
+  --font-size: 1rem;
+  --font-size-xl: 1.45rem;
+  --radius-lg: 8px;
+  --box-shadow-light: 0 2px 6px rgba(100, 65, 165, 0.04);
+  --box-shadow-medium: 0 1px 5px rgba(100, 65, 165, 0.08);
+}
+
+body, html {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Kalendarz podstawowy */
+.fc {
+  font-family: var(--font-family) !important;
+  color: var(--text-color);
+  padding: var(--space-sm);
+}
+
+.fc .fc-toolbar {
+  background: var(--bg-light);
+  border-radius: var(--radius-lg);
+  margin-bottom: 10px;
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--box-shadow-light);
+}
+
+.fc .fc-toolbar-title {
+  color: var(--primary);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.fc .fc-button {
+  background: var(--primary);
+  color: var(--white) !important;
+  border: none;
+  border-radius: var(--radius-lg) !important;
+  font-family: var(--font-family);
+  font-weight: 600;
+  box-shadow: var(--box-shadow-medium);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.fc .fc-button:hover,
+.fc .fc-button:focus {
+  background: var(--primary-dark) !important;
+  color: var(--white) !important;
+}
+
+.fc .fc-button-group {
+  gap: 0.2rem;
+}
+
+.fc .fc-daygrid-day-number,
+.fc .fc-col-header-cell-cushion {
+  color: var(--primary);
+  font-weight: bold;
+  font-size: var(--font-size);
+}
+
+.fc .fc-daygrid-day,
+.fc .fc-timegrid-slot {
+  background: var(--white) !important;
+  border-radius: 7px;
+  transition: background var(--transition-fast);
+}
+
+.fc .fc-daygrid-day:hover,
+.fc .fc-timegrid-slot:hover {
+  background: var(--primary-light);
+}
+
+.fc .fc-timegrid-slot-label,
+.fc-col-header-cell {
+  background: #f7f7f7 !important;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ZMIENIONE/ROZSZERZONE STYLE DLA WYŚWIETLANIA CAŁEGO TEKSTU W REZERWACJI */
+.fc .fc-event,
+.fc .fc-timegrid-event,
+.fc .fc-daygrid-event {
+  min-height: 18px;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: unset !important;
+  display: block !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  line-height: 1.2 !important;
+  padding: 0.15em 0.4em;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 7px !important;
+  font-size: 0.95em;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(100, 65, 165, 0.12);
+  letter-spacing: 0.5px;
+  overflow: visible !important;
+}
+
+.fc .fc-event-title, 
+.fc .fc-event-time, 
+.fc .fc-event-main {
+  display: block !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  font-size: 0.95em;
+}
+
+.fc .fc-event-time {
+  color: var(--bg-light) !important;
+}
+
+.fc .fc-daygrid-event {
+  background-color: var(--primary) !important;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 7px !important;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(100, 65, 165, 0.12);
+  padding: 0.2em 0.6em;
+  letter-spacing: 0.5px;
+  overflow: visible !important;
+}
+
+.fc .fc-daygrid-event .fc-event-title,
+.fc .fc-daygrid-event .fc-event-time {
+  color: var(--white) !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+.fc .fc-timegrid-slot {
+  height: 60px !important; /* zwiększona wysokość slotu, możesz dopasować */
+}
+
+/* Dostosowany styl dla now-indicator */
+.fc .fc-timegrid-now-indicator-arrow {
+  position: absolute;
+  z-index: 20;
+  margin-top: -10px;
+  border-style: solid;
+  border-color: var(--primary, #6441a5);
+  border-width: 10px 6px 0 6px;
+  background: var(--primary, #6441a5);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(100, 65, 165, 0.18);
+}
+
+.fc .fc-timegrid-now-indicator-line {
+  opacity: 0.8;
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  margin-top: -2px;
+  border-style: solid;
+  border-color: var(--primary, #6441a5);
+  border-width: 3px 0 0 0;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(100, 65, 165, 0.08);
+}
+
+.fc .fc-now-indicator {
+  background: var(--primary-dark) !important;
+  height: 2px !important;
+}
+
+.fc .fc-today,
+.fc .fc-daygrid-day.fc-day-today,
+.fc .fc-timegrid-col.fc-day-today,
+.fc .fc-today-bg {
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.fc .fc-scrollgrid,
+.fc .fc-scrollgrid-section,
+.fc .fc-timegrid-body,
+.fc .fc-scrollgrid-section-footer {
+  background: var(--white) !important;
+}
+
+.fc .fc-scrollgrid,
+.fc .fc-col-header,
+.fc .fc-timegrid-slot-label {
+  border-radius: var(--radius-lg);
+}
+
+.fc-timegrid-bg-harness .fc-bg,
+.fc-timegrid-col-bg > div[style*="background-color"] {
+  display: none !important;
+  background: none !important;
+  opacity: 0 !important;
+}
+
+.fc-scrollgrid-section-footer {
+  display: none !important;
+}
+
+.fc-scrollgrid-section-footer,
+.fc-scrollgrid-section-footer *,
+.fc-timegrid-bg-harness .fc-bg,
+.fc-timegrid-bg-harness .fc-highlight,
+.fc-timegrid-bg-harness .fc-bg-event,
+.fc-timegrid-col-bg > div[style*="background-color"] {
+  display: none !important;
+  background: none !important;
+  opacity: 0 !important;
+}
+
+.fc-timegrid-col-bg div {
+  display: none !important;
+  background: none !important;
+  opacity: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .fc .fc-toolbar {
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+  .fc .fc-toolbar-title {
+    font-size: 1.2rem;
+  }
+  .fc {
+    font-size: 0.93rem;
+  }
+  .fc .fc-event {
+    font-size: 0.92em;
+    padding: 0.15em 0.45em;
+  }
+}
+
+@media (max-width: 480px) {
+  .fc .fc-button {
+    padding: 0.3em 0.5em;
+    font-size: 0.9em;
+  }
+}
